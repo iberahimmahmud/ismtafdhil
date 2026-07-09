@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>E-Learning Ism Tafdhil - MAN Kutai Barat</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & Amiri (Arabic) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        emerald: {
+                            50: '#f0fdf4',
+                            100: '#dcfce7',
+                            200: '#bbf7d0',
+                            800: '#065f46',
+                            900: '#064e3b',
+                            950: '#022c22',
+                        },
+                        amber: {
+                            400: '#fbbf24',
+                            500: '#f59e0b',
+                            600: '#d97706',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        arabic: ['Amiri', 'serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .arabic-text {
+            font-family: 'Amiri', serif;
+            direction: rtl;
+        }
+        /* Custom scrollbar styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #047857;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #065f46;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen flex flex-col selection:bg-emerald-200">
+
+    <!-- GATE LOGIN SCREEN (Compulsory student identity form) -->
+    <div id="login-gate" class="fixed inset-0 z-50 flex items-center justify-center bg-emerald-950 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-emerald-900 via-emerald-950 to-neutral-950 p-4 transition-all duration-500">
+        <div class="absolute inset-0 opacity-10 bg-repeat bg-[scale:0.3]" style="background-image: url('data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%2280%22 height=%2280%22 viewBox=%220 0 80 80%22%3E%3Cpath d=%22M40 0l40 40-40 40L0 40z%22 fill=%22%23ffffff%22 fill-opacity=%220.3%22 fill-rule=%22evenodd%22/%3E%3C/svg%3E');"></div>
+        
+        <div class="bg-white rounded-2xl shadow-2xl max-w-md w-full p-8 relative border-t-8 border-amber-500 z-10 animate-fade-in">
+            <div class="text-center mb-6">
+                <div class="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mx-auto mb-4 border-2 border-emerald-500">
+                    <i class="fa-solid fa-mosque text-emerald-800 text-3xl"></i>
+                </div>
+                <h1 class="text-2xl font-bold text-emerald-900">E-Learning Bahasa Arab</h1>
+                <p class="text-emerald-700 font-medium text-sm mt-1">MAN KUTAI BARAT</p>
+                <div class="w-16 h-1 bg-amber-500 mx-auto mt-3 rounded-full"></div>
+            </div>
+
+            <div class="bg-emerald-50 rounded-xl p-4 mb-6 border border-emerald-100">
+                <h2 class="font-semibold text-emerald-800 text-sm mb-1 text-center">
+                    Materi: Ism Tafdhil (اسم التفضيل)
+                </h2>
+                <p class="text-xs text-emerald-700 text-center">Silakan lengkapi identitas Anda di bawah ini sebelum memulai proses belajar dan evaluasi.</p>
+            </div>
+
+            <form id="identity-form" class="space-y-4" onsubmit="handleLogin(event)">
+                <div>
+                    <label for="student-name" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Nama Lengkap</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-emerald-600">
+                            <i class="fa-solid fa-user"></i>
+                        </span>
+                        <input type="text" id="student-name" required class="pl-10 pr-4 py-3 w-full border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all outline-none" placeholder="Masukkan nama lengkap Anda">
+                    </div>
+                </div>
+
+                <div>
+                    <label for="student-class" class="block text-xs font-semibold text-gray-700 uppercase tracking-wider mb-1">Kelas</label>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 pl-3 flex items-center text-emerald-600">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </span>
+                        <select id="student-class" required class="pl-10 pr-4 py-3 w-full border border-gray-300 rounded-xl focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 transition-all outline-none bg-white">
+                            <option value="" disabled selected>Pilih Kelas</option>
+                            <option value="X-A">X - A</option>
+                            <option value="X-B">X - B</option>
+                            <option value="XI-Keagamaan">XI - Keagamaan</option>
+                            <option value="XI-MIPA">XI - MIPA</option>
+                            <option value="XI-IPS">XI - IPS</option>
+                            <option value="XII-Keagamaan">XII - Keagamaan</option>
+                            <option value="XII-MIPA">XII - MIPA</option>
+                            <option value="XII-IPS">XII - IPS</option>
+                        </select>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3.5 px-4 rounded-xl shadow-lg hover:shadow-emerald-900/30 transition-all duration-300 transform hover:-translate-y-0.5 flex items-center justify-center space-x-2">
+                    <span>Masuk ke Pembelajaran</span>
+                    <i class="fa-solid fa-arrow-right ml-2"></i>
+                </button>
+            </form>
+            
+            <p class="text-center text-[10px] text-gray-400 mt-6 uppercase tracking-widest font-semibold">Madrasah Aliyah Negeri Kutai Barat © 2026</p>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION CONTAINER (Hidden until login) -->
+    <div id="main-app" class="hidden flex-col flex-1">
+        
+        <!-- HEADER BRANDING -->
+        <header class="bg-gradient-to-r from-emerald-900 via-emerald-850 to-emerald-950 text-white shadow-md border-b-4 border-amber-500 sticky top-0 z-40">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col md:flex-row items-center justify-between py-4 space-y-4 md:space-y-0">
+                    <!-- Brand -->
+                    <div class="flex items-center space-x-4">
+                        <div class="bg-amber-500 p-2.5 rounded-xl shadow-inner text-emerald-950 flex items-center justify-center">
+                            <i class="fa-solid fa-book-quran text-2xl"></i>
+                        </div>
+                        <div>
+                            <h2 class="text-xl font-bold tracking-wide">E-LEARNING BAHASA ARAB</h2>
+                            <p class="text-xs text-amber-300 font-medium tracking-widest uppercase">MAN KUTAI BARAT</p>
+                        </div>
+                    </div>
+                    
+                    <!-- Active Student Tag -->
+                    <div class="flex items-center space-x-3 bg-emerald-950/60 py-2 px-4 rounded-xl border border-emerald-800 text-sm">
+                        <i class="fa-solid fa-circle-user text-amber-400 text-lg"></i>
+                        <div>
+                            <p class="font-semibold text-white leading-none" id="display-student-name">Nama Siswa</p>
+                            <p class="text-[10px] text-emerald-300 font-medium mt-1 uppercase" id="display-student-class">Kelas</p>
+                        </div>
+                        <button onclick="logout()" class="ml-4 hover:text-red-400 transition-colors py-1 px-2 hover:bg-emerald-900 rounded" title="Keluar / Ganti Akun">
+                            <i class="fa-solid fa-sign-out-alt"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRIMARY NAVIGATION TABS -->
+            <div class="bg-emerald-950/40 border-t border-emerald-800/60">
+                <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <nav class="flex overflow-x-auto no-scrollbar py-2 space-x-2 md:space-x-4">
+                        <button onclick="switchTab('materi')" id="tab-btn-materi" class="tab-btn active bg-amber-500 text-emerald-950 font-bold px-4 py-2 rounded-lg text-sm transition-all duration-300 whitespace-nowrap flex items-center space-x-2">
+                            <i class="fa-solid fa-file-invoice"></i>
+                            <span>Materi Pembelajaran</span>
+                        </button>
+                        <button onclick="switchTab('latihan')" id="tab-btn-latihan" class="tab-btn bg-emerald-800/50 hover:bg-emerald-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition-all duration-300 whitespace-nowrap flex items-center space-x-2">
+                            <i class="fa-solid fa-dumbbell"></i>
+                            <span>Latihan Identifikasi</span>
+                        </button>
+                        <button onclick="switchTab('kuis')" id="tab-btn-kuis" class="tab-btn bg-emerald-800/50 hover:bg-emerald-800 text-white font-medium px-4 py-2 rounded-lg text-sm transition-all duration-300 whitespace-nowrap flex items-center space-x-2">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                            <span>Kuis Evaluasi (15 Soal)</span>
+                        </button>
+                    </nav>
+                </div>
+            </div>
+        </header>
+
+        <!-- APP MAIN CONTENTS -->
+        <main class="flex-1 max-w-7xl w-full mx-auto p-4 sm:p-6 lg:p-8">
+            
+            <!-- SECTION: MATERI -->
+            <section id="section-materi" class="tab-content block space-y-8">
+                
+                <!-- Quick Intro Banner -->
+                <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 flex flex-col md:flex-row items-center justify-between gap-6 relative overflow-hidden">
+                    <div class="absolute right-0 top-0 opacity-5 pointer-events-none transform translate-x-12 -translate-y-12">
+                        <i class="fa-solid fa-mosque text-[12rem] text-emerald-900"></i>
+                    </div>
+                    <div class="space-y-2 z-10">
+                        <span class="bg-emerald-100 text-emerald-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Materi Utama</span>
+                        <h3 class="text-3xl font-extrabold text-emerald-950">Ism Tafdhil <span class="arabic-text text-emerald-800 font-bold">اسم التفضيل</span></h3>
+                        <p class="text-gray-600 max-w-2xl text-sm leading-relaxed">
+                            Selamat datang dalam pembelajaran Ism Tafdhil! Modul interaktif ini didesain khusus untuk memudahkan pemahaman murid MAN Kutai Barat dalam menguasai perbandingan benda (komparatif & superlatif) di dalam kaidah tata bahasa Arab.
+                        </p>
+                    </div>
+                    <div class="flex gap-2 shrink-0">
+                        <div class="bg-amber-50 p-4 rounded-xl border border-amber-200 text-center shadow-sm">
+                            <div class="arabic-text text-2xl font-bold text-amber-600">أَفْعَلُ</div>
+                            <div class="text-[10px] text-gray-500 font-semibold tracking-wider mt-1">MUDZAKKAR</div>
+                        </div>
+                        <div class="bg-emerald-50 p-4 rounded-xl border border-emerald-100 text-center shadow-sm">
+                            <div class="arabic-text text-2xl font-bold text-emerald-700">فُعْلَى</div>
+                            <div class="text-[10px] text-gray-500 font-semibold tracking-wider mt-1">MUANNATS</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Secondary Sub-Menu for Materi Tabs -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-2">
+                    <button onclick="scrollToSubmateri('sub-pengertian')" class="bg-white hover:bg-emerald-50 border border-emerald-100 hover:border-emerald-300 p-3 rounded-xl transition-all shadow-sm flex flex-col items-center justify-center text-center">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mb-2 font-bold">1</div>
+                        <span class="text-xs font-bold text-gray-800 uppercase tracking-wide">Pengertian & Fungsi</span>
+                    </button>
+                    <button onclick="scrollToSubmateri('sub-mubasyar')" class="bg-white hover:bg-emerald-50 border border-emerald-100 hover:border-emerald-300 p-3 rounded-xl transition-all shadow-sm flex flex-col items-center justify-center text-center">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mb-2 font-bold">2</div>
+                        <span class="text-xs font-bold text-gray-800 uppercase tracking-wide">Secara Langsung (Mubasyar)</span>
+                    </button>
+                    <button onclick="scrollToSubmateri('sub-ghairu')" class="bg-white hover:bg-emerald-50 border border-emerald-100 hover:border-emerald-300 p-3 rounded-xl transition-all shadow-sm flex flex-col items-center justify-center text-center">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mb-2 font-bold">3</div>
+                        <span class="text-xs font-bold text-gray-800 uppercase tracking-wide">Secara Tidak Langsung</span>
+                    </button>
+                    <button onclick="scrollToSubmateri('sub-khusus')" class="bg-white hover:bg-emerald-50 border border-emerald-100 hover:border-emerald-300 p-3 rounded-xl transition-all shadow-sm flex flex-col items-center justify-center text-center">
+                        <div class="w-10 h-10 rounded-full bg-emerald-100 text-emerald-800 flex items-center justify-center mb-2 font-bold">4</div>
+                        <span class="text-xs font-bold text-gray-800 uppercase tracking-wide">Ketentuan Khusus</span>
+                    </button>
+                </div>
+
+                <!-- SUBMATERI 1: PENGERTIAN -->
+                <div id="sub-pengertian" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-6 scroll-mt-24">
+                    <div class="flex items-center space-x-3 border-b border-gray-100 pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-emerald-950 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-info-circle"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-emerald-950">1. Pengertian dan Fungsi Ism Tafdhil</h4>
+                            <p class="text-xs text-gray-500">Konsep dasar kata pembanding di dalam bahasa Arab</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <p class="text-gray-700 leading-relaxed text-sm">
+                                <strong>Ism Tafdhil (اسمُ التَّفْضِيْلِ)</strong> adalah isim bentukan (<i>musytaq</i>) yang mengikuti pola/wazan tertentu untuk menyatakan bahwa ada dua perkara/benda yang bersekutu dalam satu sifat, tetapi salah satunya memiliki porsi sifat yang lebih banyak (lebih/paling) dibandingkan yang lainnya.
+                            </p>
+                            <p class="text-gray-700 leading-relaxed text-sm">
+                                Dalam bahasa Indonesia, Ism Tafdhil berfungsi seperti kata pembanding "lebih ... (daripada)" atau superlatif "paling/ter-...".
+                            </p>
+                            <div class="bg-emerald-50 border-l-4 border-emerald-600 p-4 rounded-r-xl">
+                                <h5 class="font-bold text-emerald-800 text-sm mb-1">Dua Fungsi Utama:</h5>
+                                <ul class="list-disc pl-5 text-xs text-gray-700 space-y-1">
+                                    <li><strong>Komparatif:</strong> Membandingkan dua hal (lebih dari). Menggunakan wazan <span class="font-bold">أَفْعَلُ</span> diikuti oleh huruf <span class="font-bold">مِنْ</span> (min).</li>
+                                    <li><strong>Superlatif:</strong> Menyatakan tingkat teratas (paling / ter-). Menggunakan wazan <span class="font-bold">أَفْعَلُ</span> yang di-<i>idhafahkan</i> (digabung) ke mudhaf ilaih setelahnya.</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Card Contoh Pengertian -->
+                        <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 flex flex-col justify-between">
+                            <div class="space-y-4">
+                                <div class="text-center bg-white py-3 px-4 rounded-xl shadow-sm border border-gray-100">
+                                    <span class="text-[10px] uppercase font-bold text-emerald-700 tracking-wider">Contoh Komparatif (Lebih)</span>
+                                    <div class="arabic-text text-3xl font-bold py-2 text-emerald-950">العِلْمُ <span class="bg-yellow-100 px-2 rounded font-extrabold text-emerald-800">أَنْفَعُ</span> مِنَ المَالِ</div>
+                                    <p class="text-xs text-gray-500 italic mt-2">"Ilmu itu <span class="text-emerald-700 font-bold">lebih bermanfaat</span> daripada harta."</p>
+                                </div>
+
+                                <div class="text-center bg-white py-3 px-4 rounded-xl shadow-sm border border-gray-100">
+                                    <span class="text-[10px] uppercase font-bold text-amber-700 tracking-wider">Contoh Superlatif (Ter / Paling)</span>
+                                    <div class="arabic-text text-3xl font-bold py-2 text-emerald-950">مُحَمَّدٌ <span class="bg-amber-100 px-2 rounded font-extrabold text-emerald-800">أَفْضَلُ</span> النَّاسِ</div>
+                                    <p class="text-xs text-gray-500 italic mt-2">"Muhammad adalah manusia <span class="text-emerald-700 font-bold">terbaik</span>."</p>
+                                </div>
+                            </div>
+
+                            <div class="text-[11px] text-gray-500 border-t border-gray-200 mt-4 pt-3 flex items-center justify-between">
+                                <span><i class="fa-solid fa-lightbulb text-amber-500 mr-1"></i> Perhatikan kata berlatar warna kuning!</span>
+                                <span class="font-bold text-emerald-700">Wazan: أَفْعَلُ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBMATERI 2: MUBASYAR -->
+                <div id="sub-mubasyar" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-6 scroll-mt-24">
+                    <div class="flex items-center space-x-3 border-b border-gray-100 pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-emerald-950 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-shapes"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-emerald-950">2. Pembentukan Secara Langsung (Mubasyar)</h4>
+                            <p class="text-xs text-gray-500">Membentuk Ism Tafdhil langsung mengikuti wazan asli</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        Ism Tafdhil dapat dibentuk secara langsung (مُبَاشَرَةً) apabila kata kerjanya (<span class="font-bold">Fi'il</span>) memenuhi <strong>7 syarat utama</strong> secara kumulatif. Jika semua syarat terpenuhi, fi'il tersebut langsung diubah ke wazan:
+                    </p>
+
+                    <!-- Wazan Info Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="bg-gradient-to-br from-emerald-800 to-emerald-900 text-white rounded-xl p-5 shadow-sm flex items-center justify-between">
+                            <div>
+                                <span class="bg-emerald-700 text-emerald-100 text-[10px] font-bold px-2 py-0.5 rounded-full">Pola Maskulin / Mudzakkar</span>
+                                <h5 class="text-lg font-bold mt-1">Wazan أَفْعَلُ</h5>
+                                <p class="text-xs text-emerald-200 mt-1">Digunakan untuk mensifati subjek mudzakkar (pria).</p>
+                            </div>
+                            <div class="arabic-text text-4xl font-extrabold text-amber-400">أَفْعَلُ</div>
+                        </div>
+
+                        <div class="bg-gradient-to-br from-amber-500 to-amber-600 text-white rounded-xl p-5 shadow-sm flex items-center justify-between">
+                            <div>
+                                <span class="bg-amber-400 text-amber-950 text-[10px] font-bold px-2 py-0.5 rounded-full">Pola Feminin / Muannats</span>
+                                <h5 class="text-lg font-bold mt-1">Wazan فُعْلَى</h5>
+                                <p class="text-xs text-amber-100 mt-1">Digunakan untuk mensifati subjek muannats (wanita).</p>
+                            </div>
+                            <div class="arabic-text text-4xl font-extrabold text-emerald-950">فُعْلَى</div>
+                        </div>
+                    </div>
+
+                    <!-- 7 Syarat List -->
+                    <div class="bg-gray-50 rounded-2xl p-6 border border-gray-200 space-y-4">
+                        <h5 class="font-bold text-emerald-950 text-sm flex items-center">
+                            <i class="fa-solid fa-clipboard-list text-emerald-800 mr-2"></i>
+                            Tujuh Syarat Pembentukan Langsung:
+                        </h5>
+                        
+                        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+                            <div class="bg-white p-3 rounded-lg border border-gray-100 space-y-1">
+                                <span class="text-[11px] font-bold text-emerald-800">1. Fi'il Tsulatsi (ثُلَاثِيّ)</span>
+                                <p class="text-[11px] text-gray-600 leading-tight">Kata kerja asli terdiri dari 3 huruf saja (misal: كَبُرَ, حَسُنَ).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-gray-100 space-y-1">
+                                <span class="text-[11px] font-bold text-emerald-800">2. Mutasharrif (مُتَصَرِّف)</span>
+                                <p class="text-[11px] text-gray-600 leading-tight">Dapat ditashrif secara penuh, bukan fi'il beku (<i>jamid</i>) seperti لَيْسَ atau عَسَى.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-gray-100 space-y-1">
+                                <span class="text-[11px] font-bold text-emerald-800">3. Tam (تَامّ)</span>
+                                <p class="text-[11px] text-gray-600 leading-tight">Fi'il sempurna, bukan fi'il kurang (<i>naqish</i>) seperti كَانَ atau صَارَ.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-gray-100 space-y-1">
+                                <span class="text-[11px] font-bold text-emerald-800">4. Qabil lil-Tafadhul (قَابِل لِلتَّفَاضُل)</span>
+                                <p class="text-[11px] text-gray-600 leading-tight">Sifatnya bertingkat/bisa dibanding. Bukan seperti kata "mati" (مَاتَ) atau "tenggelam" (غَرِقَ).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-gray-100 space-y-1">
+                                <span class="text-[11px] font-bold text-emerald-800">5. Mabni lil-Ma'lum (مَبْنِيّ لِلْمَعْلُوْم)</span>
+                                <p class="text-[11px] text-gray-600 leading-tight">Kata kerja aktif, bukan kata kerja pasif (<i>mabni majhul</i>) seperti ضُرِبَ.</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-gray-100 space-y-1">
+                                <span class="text-[11px] font-bold text-emerald-800">6. Musbhat (مُثْبَت)</span>
+                                <p class="text-[11px] text-gray-600 leading-tight">Kalimat positif, tidak didahului oleh harf nafi (huruf penyangkal/tidak).</p>
+                            </div>
+                            <div class="bg-white p-3 rounded-lg border border-gray-100 sm:col-span-2 lg:col-span-3 space-y-1">
+                                <span class="text-[11px] font-bold text-emerald-800">7. Tidak Menunjukkan Sifat Fisik/Warna/Cacat (لَيْسَ الوَصْفُ مِنْهُ عَلَى أَفْعَل فَعْلَاء)</span>
+                                <p class="text-[11px] text-gray-600 leading-tight">Sifat dasarnya tidak boleh memiliki pasangan sifat ber-wazan <span class="font-bold">أَفْعَلُ - فَعْلَاءُ</span> (seperti warna أَحْمَر - حَمْرَاء [merah], atau cacat fisik أَعْوَر - عَوْرَاء [buta sebelah]).</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Mubasyar Table -->
+                    <div class="overflow-x-auto rounded-xl border border-gray-200">
+                        <table class="w-full text-sm text-left">
+                            <thead class="bg-emerald-50 text-emerald-950 font-bold">
+                                <tr>
+                                    <th class="p-3 text-center">Fi'il Asli</th>
+                                    <th class="p-3 text-center">Ism Tafdhil (Mudzakkar)</th>
+                                    <th class="p-3 text-center">Ism Tafdhil (Muannats)</th>
+                                    <th class="p-3 text-center">Arti / Sifat Dasar</th>
+                                    <th class="p-3">Contoh Kalimat</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-gray-100">
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 text-center arabic-text text-xl font-bold">كَبُرَ</td>
+                                    <td class="p-3 text-center arabic-text text-xl font-bold text-emerald-700 bg-emerald-50/40">أَكْبَرُ</td>
+                                    <td class="p-3 text-center arabic-text text-xl font-bold text-amber-600">كُبْرَى</td>
+                                    <td class="p-3 text-center text-xs">Besar &rarr; Lebih Besar</td>
+                                    <td class="p-3">
+                                        <div class="arabic-text text-right font-bold text-gray-800">اللهُ <span class="text-emerald-700 bg-yellow-100 px-1 rounded">أَكْبَرُ</span></div>
+                                        <p class="text-[11px] text-gray-500 italic mt-0.5">"Allah Maha Besar."</p>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 text-center arabic-text text-xl font-bold">صَغُرَ</td>
+                                    <td class="p-3 text-center arabic-text text-xl font-bold text-emerald-700 bg-emerald-50/40">أَصْغَرُ</td>
+                                    <td class="p-3 text-center arabic-text text-xl font-bold text-amber-600">صُغْرَى</td>
+                                    <td class="p-3 text-center text-xs">Kecil &rarr; Lebih Kecil</td>
+                                    <td class="p-3">
+                                        <div class="arabic-text text-right font-bold text-gray-800">أَخِي <span class="text-emerald-700 bg-yellow-100 px-1 rounded">أَصْغَرُ</span> مِنِّي سِنًّا</div>
+                                        <p class="text-[11px] text-gray-500 italic mt-0.5">"Adikku lebih kecil usiaku dariku."</p>
+                                    </td>
+                                </tr>
+                                <tr class="hover:bg-slate-50">
+                                    <td class="p-3 text-center arabic-text text-xl font-bold">حَسُنَ</td>
+                                    <td class="p-3 text-center arabic-text text-xl font-bold text-emerald-700 bg-emerald-50/40">أَحْسَنُ</td>
+                                    <td class="p-3 text-center arabic-text text-xl font-bold text-amber-600">حُسْنَى</td>
+                                    <td class="p-3 text-center text-xs">Baik &rarr; Lebih Baik</td>
+                                    <td class="p-3">
+                                        <div class="arabic-text text-right font-bold text-gray-800">الْقُرْآنُ <span class="text-emerald-700 bg-yellow-100 px-1 rounded">أَحْسَنُ</span> الْحَدِيْثِ</div>
+                                        <p class="text-[11px] text-gray-500 italic mt-0.5">"Al-Qur'an adalah perkataan terbaik."</p>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- SUBMATERI 3: GHAIRU MUBASYAR -->
+                <div id="sub-ghairu" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-6 scroll-mt-24">
+                    <div class="flex items-center space-x-3 border-b border-gray-100 pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-emerald-950 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-compass"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-emerald-950">3. Pembentukan Secara Tidak Langsung (Ghairu Mubasyar)</h4>
+                            <p class="text-xs text-gray-500">Apabila Fi'il tidak memenuhi 7 syarat utama</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        Jika suatu kata kerja tidak memenuhi salah satu syarat utama (misalnya kata kerjanya lebih dari 3 huruf seperti <span class="font-bold">اِجْتَهَدَ</span> [bersungguh-sungguh], atau menunjukkan warna seperti <span class="font-bold">حَمِرَ</span> [merah]), maka kita <strong>tidak boleh</strong> langsung membentuknya ke wazan أَفْعَلُ secara langsung.
+                    </p>
+
+                    <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-100 space-y-4">
+                        <h5 class="font-bold text-emerald-900 text-sm uppercase tracking-wider">Rumus Pembentukan Tidak Langsung:</h5>
+                        
+                        <div class="flex flex-col md:flex-row items-center justify-center gap-4 bg-white p-6 rounded-xl border border-emerald-200 shadow-inner">
+                            <div class="text-center p-3 bg-amber-50 rounded-lg border border-amber-200">
+                                <span class="block text-[10px] text-gray-500 font-bold uppercase mb-1">Kata Bantu (Ism Tafdhil Pembantu)</span>
+                                <span class="arabic-text text-2xl font-extrabold text-amber-600">أَكْثَرُ / أَشَدُّ / أَعْظَمُ</span>
+                                <span class="block text-[10px] text-gray-500 mt-1">(Lebih Banyak / Lebih Kuat / Lebih Agung)</span>
+                            </div>
+                            <div class="text-xl font-bold text-emerald-800">+</div>
+                            <div class="text-center p-3 bg-emerald-50 rounded-lg border border-emerald-100">
+                                <span class="block text-[10px] text-gray-500 font-bold uppercase mb-1">Masdar dari Kata Kerja Tersebut</span>
+                                <span class="arabic-text text-2xl font-extrabold text-emerald-800">مَصْدَر مَنْصُوْب</span>
+                                <span class="block text-[10px] text-gray-500 mt-1">(Berstatus Mansub / Fathatain berfungsi sebagai Tamyiz)</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Contoh Ghairu Mubasyar Box -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div class="bg-white rounded-xl border border-gray-200 p-5 space-y-3 shadow-sm">
+                            <span class="bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Kasus: Lebih Dari 3 Huruf (Fi'il Ghairu Tsulatsi)</span>
+                            <p class="text-xs text-gray-600">
+                                Fi'il <strong class="arabic-text text-base">اِجْتَهَدَ</strong> (5 huruf) tidak bisa dijadikan <strong class="arabic-text text-base">أَجْتَهَدُ</strong>. Maka, gunakan pembantu <strong class="arabic-text text-base">أَكْثَرُ</strong> ditambah masdar-nya yang mansub (<strong class="arabic-text text-base">اِجْتِهَادًا</strong>).
+                            </p>
+                            <div class="bg-slate-50 p-4 rounded-lg text-center border border-slate-100">
+                                <span class="text-[10px] text-gray-400 font-bold block uppercase">Hasil Kalimat</span>
+                                <div class="arabic-text text-2xl font-bold text-emerald-950 py-1">فَاطِمَةُ <span class="bg-yellow-100 px-2 rounded text-emerald-800 font-extrabold">أَكْثَرُ اِجْتِهَادًا</span> مِنْ زَيْنَبَ</div>
+                                <p class="text-xs text-gray-500 italic mt-1">"Fatimah <span class="text-emerald-700 font-bold">lebih rajin (bersungguh-sungguh)</span> daripada Zainab."</p>
+                            </div>
+                        </div>
+
+                        <div class="bg-white rounded-xl border border-gray-200 p-5 space-y-3 shadow-sm">
+                            <span class="bg-rose-100 text-rose-800 text-[10px] font-bold px-2 py-0.5 rounded-full uppercase">Kasus: Sifat Menunjukkan Warna (Sifat Khusus)</span>
+                            <p class="text-xs text-gray-600">
+                                Fi'il <strong class="arabic-text text-base">حَمِرَ</strong> (merah) tidak boleh dirubah ke <strong class="arabic-text text-base">أَحْمَرُ</strong> (karena أحمر artinya warna dasar merah, bukan penanda 'lebih merah'). Maka, gunakan <strong class="arabic-text text-base">أَشَدُّ</strong> + masdar <strong class="arabic-text text-base">حُمْرَةً</strong>.
+                            </p>
+                            <div class="bg-slate-50 p-4 rounded-lg text-center border border-slate-100">
+                                <span class="text-[10px] text-gray-400 font-bold block uppercase">Hasil Kalimat</span>
+                                <div class="arabic-text text-2xl font-bold text-emerald-950 py-1">الْوَرْدَةُ <span class="bg-yellow-100 px-2 rounded text-emerald-800 font-extrabold">أَشَدُّ حُمْرَةً</span> مِنَ التُّفَّاحِ</div>
+                                <p class="text-xs text-gray-500 italic mt-1">"Bunga mawar itu <span class="text-emerald-700 font-bold">lebih merah</span> daripada buah apel."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SUBMATERI 4: PENGECUALIAN -->
+                <div id="sub-khusus" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-6 scroll-mt-24">
+                    <div class="flex items-center space-x-3 border-b border-gray-100 pb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-500 text-emerald-950 flex items-center justify-center text-xl font-bold">
+                            <i class="fa-solid fa-star"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-xl font-bold text-emerald-950">4. Pengecualian / Ketentuan Khusus</h4>
+                            <p class="text-xs text-gray-500">Kata Ism Tafdhil yang tidak mengikuti wazan standar</p>
+                        </div>
+                    </div>
+
+                    <p class="text-gray-700 text-sm leading-relaxed">
+                        Terdapat beberapa kata di dalam bahasa Arab yang seringkali digunakan sebagai <strong>Ism Tafdhil</strong> (menyatakan paling / lebih) tetapi mereka tidak mengikuti wazan <span class="font-bold">أَفْعَلُ</span>. Huruf hamzah di bagian awal dihilangkan karena saking seringnya kata tersebut diucapkan dalam percakapan sehari-hari.
+                    </p>
+
+                    <!-- Pengecualian Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <!-- Khair -->
+                        <div class="bg-emerald-50 rounded-2xl p-6 border border-emerald-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 opacity-10">
+                                <i class="fa-solid fa-circle-check text-8xl text-emerald-900"></i>
+                            </div>
+                            <div class="flex items-center space-x-3 mb-3">
+                                <span class="bg-emerald-800 text-white text-xs font-bold px-2 py-0.5 rounded">Pengecualian 1</span>
+                                <h5 class="font-bold text-emerald-900 text-base">Kata "Khair" (خَيْرٌ)</h5>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4 leading-relaxed">
+                                Asalnya adalah <strong class="arabic-text">أَخْيَرُ</strong> (Lebih baik), namun hamzahnya dibuang sehingga menjadi <strong class="arabic-text">خَيْرٌ</strong>. Dalam Al-Qur'an dan hadits, kata ini sangat sering digunakan sebagai Ism Tafdhil.
+                            </p>
+                            <div class="bg-white p-3.5 rounded-xl border border-emerald-100 text-center">
+                                <span class="text-[10px] text-emerald-800 font-bold block mb-1">Contoh dalam Surah Al-Bayyinah Ayat 7:</span>
+                                <div class="arabic-text text-xl font-bold text-emerald-950 py-1">أُولَٰئِكَ هُمْ <span class="bg-yellow-100 px-2 rounded text-emerald-800">خَيْرُ</span> الْبَرِيَّةِ</div>
+                                <p class="text-xs text-gray-500 italic mt-1">"Mereka itulah seburuk-buruk / <span class="text-emerald-700 font-bold">sebaik-baik makhluk</span>."</p>
+                            </div>
+                        </div>
+
+                        <!-- Syarr -->
+                        <div class="bg-amber-50 rounded-2xl p-6 border border-amber-200 shadow-sm relative overflow-hidden">
+                            <div class="absolute -right-6 -bottom-6 opacity-10">
+                                <i class="fa-solid fa-circle-xmark text-8xl text-amber-900"></i>
+                            </div>
+                            <div class="flex items-center space-x-3 mb-3">
+                                <span class="bg-amber-600 text-white text-xs font-bold px-2 py-0.5 rounded">Pengecualian 2</span>
+                                <h5 class="font-bold text-amber-900 text-base">Kata "Syarr" (شَرٌّ)</h5>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-4 leading-relaxed">
+                                Asalnya adalah <strong class="arabic-text">أَشَرُّ</strong> (Lebih buruk), namun hamzahnya dibuang menjadi <strong class="arabic-text">شَرٌّ</strong>. Berfungsi sebagai kata "paling buruk" atau "lebih buruk".
+                            </p>
+                            <div class="bg-white p-3.5 rounded-xl border border-amber-100 text-center">
+                                <span class="text-[10px] text-amber-800 font-bold block mb-1">Contoh dalam Surah Al-Bayyinah Ayat 6:</span>
+                                <div class="arabic-text text-xl font-bold text-emerald-950 py-1">أُولَٰئِكَ هُمْ <span class="bg-yellow-100 px-2 rounded text-emerald-800">شَرُّ</span> الْبَرِيَّةِ</div>
+                                <p class="text-xs text-gray-500 italic mt-1">"Mereka itulah <span class="text-emerald-700 font-bold">seburuk-buruk makhluk</span>."</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+            <!-- SECTION: LATIHAN -->
+            <section id="section-latihan" class="tab-content hidden space-y-6">
+                <div class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-6">
+                    <div class="text-center max-w-xl mx-auto space-y-2">
+                        <span class="bg-amber-100 text-amber-800 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">Latihan Mandiri</span>
+                        <h3 class="text-2xl font-bold text-emerald-950">Latihan Identifikasi Ism Tafdhil</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">
+                            Bacalah kalimat-kalimat di bawah ini, lalu klik kata yang bertindak sebagai <strong>Ism Tafdhil</strong> pada kotak kalimat Arab yang tersedia untuk membuktikan pemahamanmu!
+                        </p>
+                    </div>
+
+                    <!-- Interactive Practice Container -->
+                    <div class="space-y-6 max-w-4xl mx-auto">
+                        
+                        <!-- Latihan Card 1 -->
+                        <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div class="space-y-2 flex-1">
+                                <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest block">Soal Latihan 1</span>
+                                <p class="text-xs text-gray-600 italic">"Kakak laki-laki saya lebih tinggi dari saya."</p>
+                                
+                                <div class="flex flex-wrap items-center gap-2 py-3 justify-end text-right md:justify-start" id="practice-1-words">
+                                    <button onclick="checkPracticeWord(this, 'satu', 'أَخِي')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">أَخِي</button>
+                                    <button onclick="checkPracticeWord(this, 'satu', 'أَطْوَلُ', true)" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">أَطْوَلُ</button>
+                                    <button onclick="checkPracticeWord(this, 'satu', 'مِنِّي')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">مِنِّي</button>
+                                </div>
+
+                                <div id="practice-feedback-satu" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+                            </div>
+                        </div>
+
+                        <!-- Latihan Card 2 -->
+                        <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div class="space-y-2 flex-1">
+                                <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest block">Soal Latihan 2</span>
+                                <p class="text-xs text-gray-600 italic">"Ini adalah jalan yang lebih cepat menuju sekolah."</p>
+                                
+                                <div class="flex flex-wrap items-center gap-2 py-3 justify-end text-right md:justify-start" id="practice-2-words">
+                                    <button onclick="checkPracticeWord(this, 'dua', 'هَٰذَا')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">هَٰذَا</button>
+                                    <button onclick="checkPracticeWord(this, 'dua', 'الطَّرِيقُ')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">الطَّرِيقُ</button>
+                                    <button onclick="checkPracticeWord(this, 'dua', 'أَسْرَعُ', true)" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">أَسْرَعُ</button>
+                                    <button onclick="checkPracticeWord(this, 'dua', 'إِلَى')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">إِلَى</button>
+                                    <button onclick="checkPracticeWord(this, 'dua', 'الْمَدْرَسَةِ')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">الْمَدْرَسَةِ</button>
+                                </div>
+
+                                <div id="practice-feedback-dua" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+                            </div>
+                        </div>
+
+                        <!-- Latihan Card 3 -->
+                        <div class="bg-gray-50 rounded-2xl p-5 border border-gray-200 flex flex-col md:flex-row items-center justify-between gap-4">
+                            <div class="space-y-2 flex-1">
+                                <span class="text-xs font-bold text-emerald-800 uppercase tracking-widest block">Soal Latihan 3</span>
+                                <p class="text-xs text-gray-600 italic">"Hari senin lebih sibuk daripada hari libur."</p>
+                                
+                                <div class="flex flex-wrap items-center gap-2 py-3 justify-end text-right md:justify-start" id="practice-3-words">
+                                    <button onclick="checkPracticeWord(this, 'tiga', 'يَوْمُ')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">يَوْمُ</button>
+                                    <button onclick="checkPracticeWord(this, 'tiga', 'الْاِثْنَيْنِ')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">الْاِثْنَيْنِ</button>
+                                    <button onclick="checkPracticeWord(this, 'tiga', 'أَكْثَرُ', true)" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">أَكْثَرُ</button>
+                                    <button onclick="checkPracticeWord(this, 'tiga', 'شُغْلًا')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">شُغْلًا</button>
+                                    <button onclick="checkPracticeWord(this, 'tiga', 'مِنَ')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">مِنَ</button>
+                                    <button onclick="checkPracticeWord(this, 'tiga', 'عُطْلَةِ')" class="px-4 py-2 bg-white hover:bg-slate-100 border border-slate-300 rounded-lg font-bold text-lg arabic-text transition-all">عُطْلَةِ</button>
+                                </div>
+
+                                <div id="practice-feedback-tiga" class="hidden text-xs font-semibold p-3 rounded-lg"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+            <!-- SECTION: KUIS -->
+            <section id="section-kuis" class="tab-content hidden space-y-6">
+                
+                <!-- QUIZ SCREEN: IN PROGRESS -->
+                <div id="quiz-active-container" class="bg-white rounded-2xl shadow-sm border border-emerald-100 p-6 sm:p-8 space-y-6 max-w-3xl mx-auto">
+                    
+                    <!-- Progress & Timer Header -->
+                    <div class="flex items-center justify-between border-b border-gray-100 pb-4">
+                        <div class="space-y-1">
+                            <h3 class="text-lg font-bold text-emerald-950">Evaluasi Mandiri Ism Tafdhil</h3>
+                            <p class="text-xs text-gray-500">Jawablah pertanyaan berikut dengan teliti.</p>
+                        </div>
+                        <div class="bg-amber-100 text-amber-800 text-xs font-extrabold px-3 py-1.5 rounded-full flex items-center space-x-1">
+                            <i class="fa-solid fa-clock animate-pulse mr-1"></i>
+                            <span id="quiz-question-counter">Soal 1 dari 15</span>
+                        </div>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="w-full bg-gray-100 rounded-full h-2.5">
+                        <div id="quiz-progress-bar" class="bg-emerald-600 h-2.5 rounded-full transition-all duration-500" style="width: 6.67%"></div>
+                    </div>
+
+                    <!-- Question Container -->
+                    <div class="space-y-4">
+                        <!-- Arabic subtext display if applicable -->
+                        <div id="quiz-arabic-text" class="arabic-text text-3xl font-bold text-center bg-slate-50 p-6 rounded-2xl border border-dashed border-gray-200 hidden"></div>
+                        
+                        <!-- Main Indonesian Question text -->
+                        <p id="quiz-question-text" class="text-gray-800 text-base font-semibold leading-relaxed">Loading question...</p>
+                    </div>
+
+                    <!-- Answers Options -->
+                    <div id="quiz-options-container" class="grid grid-cols-1 gap-3">
+                        <!-- Rendered by JS -->
+                    </div>
+
+                    <!-- Button Area -->
+                    <div class="flex justify-end pt-4">
+                        <button id="quiz-next-btn" onclick="nextQuestion()" disabled class="bg-gray-300 cursor-not-allowed text-gray-600 font-bold py-3 px-6 rounded-xl transition-all flex items-center space-x-2">
+                            <span>Soal Selanjutnya</span>
+                            <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- QUIZ SCREEN: REPORT SCORE -->
+                <div id="quiz-result-container" class="hidden bg-white rounded-2xl shadow-xl border border-emerald-100 overflow-hidden max-w-3xl mx-auto">
+                    <!-- Elegant Header Banner with Score -->
+                    <div class="bg-gradient-to-r from-emerald-800 to-emerald-950 p-8 text-white text-center space-y-3 border-b-4 border-amber-500">
+                        <div class="w-20 h-20 bg-amber-400 rounded-full flex items-center justify-center mx-auto shadow-lg text-emerald-950 text-3xl font-extrabold" id="result-visual-score">
+                            100
+                        </div>
+                        <h3 class="text-2xl font-bold tracking-wide">Hasil Evaluasi Siswa</h3>
+                        <p class="text-emerald-200 text-xs font-semibold uppercase tracking-wider">Materi Ism Tafdhil - MAN Kutai Barat</p>
+                    </div>
+
+                    <!-- Student Profile Panel inside Score Report -->
+                    <div class="bg-emerald-50/50 p-6 border-b border-emerald-100 grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
+                        <div class="bg-white p-3 rounded-xl border border-emerald-100">
+                            <span class="block text-[10px] text-gray-400 uppercase font-bold">Nama Murid</span>
+                            <span class="font-bold text-gray-800 text-sm" id="result-student-name">Fulan</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-100">
+                            <span class="block text-[10px] text-gray-400 uppercase font-bold">Kelas</span>
+                            <span class="font-bold text-gray-800 text-sm" id="result-student-class">X</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-100">
+                            <span class="block text-[10px] text-gray-400 uppercase font-bold">Jawaban Benar</span>
+                            <span class="font-bold text-emerald-700 text-sm" id="result-correct-count">0</span>
+                        </div>
+                        <div class="bg-white p-3 rounded-xl border border-emerald-100">
+                            <span class="block text-[10px] text-gray-400 uppercase font-bold">Jawaban Salah</span>
+                            <span class="font-bold text-red-600 text-sm" id="result-wrong-count">0</span>
+                        </div>
+                    </div>
+
+                    <div class="p-6 sm:p-8 space-y-6">
+                        <!-- Message Container -->
+                        <div class="bg-white rounded-xl border-l-4 border-amber-500 p-5 space-y-2 shadow-sm">
+                            <h4 class="font-bold text-emerald-950 text-sm">Pesan Motivasi untuk Anda:</h4>
+                            <p class="text-gray-600 text-xs leading-relaxed italic" id="result-motivation-msg">
+                                Tetap semangat belajarnya!
+                            </p>
+                        </div>
+
+                        <!-- Reset / Retry Section -->
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center pt-2">
+                            <button onclick="restartQuiz()" class="bg-emerald-800 hover:bg-emerald-950 text-white font-bold py-3 px-8 rounded-xl transition-all flex items-center justify-center space-x-2 shadow-lg">
+                                <i class="fa-solid fa-redo"></i>
+                                <span>Ulangi Kuis Evaluasi</span>
+                            </button>
+                            <button onclick="switchTab('materi')" class="bg-white border border-gray-300 text-gray-700 hover:bg-gray-50 font-bold py-3 px-8 rounded-xl transition-all flex items-center justify-center space-x-2">
+                                <i class="fa-solid fa-book-open"></i>
+                                <span>Kembali Baca Materi</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </section>
+
+        </main>
+
+        <!-- FOOTER BRANDING -->
+        <footer class="bg-emerald-950 text-emerald-200/80 py-6 border-t border-emerald-800 mt-12">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-2">
+                <p class="text-xs font-bold tracking-wider text-emerald-100 uppercase">
+                    MADRASAH ALIYAH NEGERI KUTAI BARAT
+                </p>
+                <p class="text-[11px] text-emerald-300">
+                    Sistem Media Pembelajaran Bahasa Arab Mandiri Interaktif 
+                </p>
+                <div class="w-12 h-0.5 bg-amber-500 mx-auto my-2 rounded-full"></div>
+                <p class="text-[10px] text-emerald-400/60">
+                    &copy; 2026 E-Learning MAN Kutai Barat. Hak Cipta Dilindungi Undang-Undang.
+                </p>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        
+        // Global State Variables
+        let currentUser = {
+            name: '',
+            class: ''
+        };
+
+        // Initialize App on Window Load
+        window.onload = function() {
+            // Check if user is already saved in session/local storage
+            const savedName = localStorage.getItem('man_kubar_student_name');
+            const savedClass = localStorage.getItem('man_kubar_student_class');
+
+            if (savedName && savedClass) {
+                currentUser.name = savedName;
+                currentUser.class = savedClass;
+                loadApplication();
+            }
+        };
+
+        // Handle Identity Form Submission
+        function handleLogin(event) {
+            event.preventDefault();
+            const nameInput = document.getElementById('student-name').value.trim();
+            const classInput = document.getElementById('student-class').value;
+
+            if (nameInput && classInput) {
+                currentUser.name = nameInput;
+                currentUser.class = classInput;
+
+                // Save to local storage
+                localStorage.setItem('man_kubar_student_name', nameInput);
+                localStorage.setItem('man_kubar_student_class', classInput);
+
+                loadApplication();
+            }
+        }
+
+        // Logout student session
+        function logout() {
+            localStorage.removeItem('man_kubar_student_name');
+            localStorage.removeItem('man_kubar_student_class');
+            
+            // Hide application
+            document.getElementById('main-app').classList.add('hidden');
+            document.getElementById('main-app').classList.remove('flex');
+            
+            // Show Gate Login
+            document.getElementById('login-gate').classList.remove('hidden');
+            document.getElementById('login-gate').classList.add('flex');
+            
+            // Reset input fields
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-class').selectedIndex = 0;
+        }
+
+        // Show main system layout
+        function loadApplication() {
+            // Display User info in Header
+            document.getElementById('display-student-name').innerText = currentUser.name;
+            document.getElementById('display-student-class').innerText = 'Kelas: ' + currentUser.class;
+
+            // Animate transition
+            const loginGate = document.getElementById('login-gate');
+            loginGate.classList.add('opacity-0');
+            
+            setTimeout(() => {
+                loginGate.classList.add('hidden');
+                const mainApp = document.getElementById('main-app');
+                mainApp.classList.remove('hidden');
+                mainApp.classList.add('flex');
+                
+                // Defaults tab to materi
+                switchTab('materi');
+            }, 500);
+        }
+
+        
+        // Tab switching system
+        function switchTab(targetTabId) {
+            // Hide all tab sections
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.add('hidden');
+                content.classList.remove('block');
+            });
+
+            // Show target section
+            const targetSection = document.getElementById('section-' + targetTabId);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+                targetSection.classList.add('block');
+            }
+
+            // Update tab button styles
+            const tabButtons = document.querySelectorAll('.tab-btn');
+            tabButtons.forEach(btn => {
+                // Remove active classes
+                btn.classList.remove('bg-amber-500', 'text-emerald-950', 'font-bold');
+                btn.classList.add('bg-emerald-800/50', 'text-white', 'font-medium');
+            });
+
+            // Add active style to selected button
+            const activeBtn = document.getElementById('tab-btn-' + targetTabId);
+            if (activeBtn) {
+                activeBtn.classList.remove('bg-emerald-800/50', 'text-white', 'font-medium');
+                activeBtn.classList.add('bg-amber-500', 'text-emerald-950', 'font-bold');
+            }
+
+            // Scroll to top of window
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+
+            // Initialize/Load questions if kuis is selected
+            if (targetTabId === 'kuis') {
+                initQuiz();
+            }
+        }
+
+        // Smooth scroll to sub-materi anchor
+        function scrollToSubmateri(subId) {
+            const element = document.getElementById(subId);
+            if (element) {
+                element.scrollIntoView({ behavior: 'smooth' });
+            }
+        }
+
+        
+        // Interactive Identification Checker
+        function checkPracticeWord(button, idCode, arabicWord, isCorrect = false) {
+            const feedbackContainer = document.getElementById('practice-feedback-' + idCode);
+            feedbackContainer.classList.remove('hidden', 'bg-red-100', 'text-red-800', 'bg-green-100', 'text-green-800');
+
+            // Reset sibling buttons colors in that paragraph container
+            const siblingButtons = button.parentNode.querySelectorAll('button');
+            siblingButtons.forEach(btn => {
+                btn.classList.remove('bg-emerald-600', 'text-white', 'bg-red-500', 'text-white', 'border-transparent');
+                btn.classList.add('bg-white', 'text-gray-800', 'border-slate-300');
+            });
+
+            if (isCorrect) {
+                // Correct word clicked
+                button.classList.remove('bg-white', 'text-gray-800', 'border-slate-300');
+                button.classList.add('bg-emerald-600', 'text-white', 'border-transparent');
+
+                feedbackContainer.classList.add('bg-green-100', 'text-green-800');
+                
+                let explain = '';
+                if (idCode === 'satu') {
+                    explain = 'Benar! Kata <strong>أَطْوَلُ (Atwalu)</strong> adalah Ism Tafdhil dari fi\'il طَوُلَ (Panjang/Tinggi), berwazan أَفْعَلُ untuk mudzakkar.';
+                } else if (idCode === 'dua') {
+                    explain = 'Benar! Kata <strong>أَسْرَعُ (Asra\'u)</strong> adalah Ism Tafdhil dari fi\'il سَرُعَ (Cepat), berwazan أَفْعَلُ.';
+                } else if (idCode === 'tiga') {
+                    explain = 'Benar! Kata <strong>أَكْثَرُ (Aktsaru)</strong> adalah Ism Tafdhil pembantu dari fi\'il كَثُرَ yang dikombinasikan dengan masdar mansub شُغْلًا (kesibukan).';
+                }
+                
+                feedbackContainer.innerHTML = '<i class="fa-solid fa-check-circle mr-1"></i> ' + explain;
+            } else {
+                // Incorrect word clicked
+                button.classList.remove('bg-white', 'text-gray-800', 'border-slate-300');
+                button.classList.add('bg-red-500', 'text-white', 'border-transparent');
+
+                feedbackContainer.classList.add('bg-red-100', 'text-red-800');
+                feedbackContainer.innerHTML = `<i class="fa-solid fa-times-circle mr-1"></i> Sayang sekali, kata "<strong>${arabicWord}</strong>" bukan merupakan Ism Tafdhil dalam kalimat ini. Coba perhatikan kembali wazan-nya!`;
+            }
+        }
+
+        
+        // 15 Comprehensive Questions Bank
+        const quizQuestions = [
+            {
+                question: "Apa pengertian dari Ism Tafdhil (اسم التفضيل)?",
+                arabicText: "تَعْرِيفُ اسْمِ التَّفْضِيل",
+                options: [
+                    "Isim yang menunjukkan tempat kejadian suatu peristiwa.",
+                    "Isim bentukan (musytaq) yang menyatakan perbandingan sifat (lebih/paling) antara dua perkara.",
+                    "Isim yang menunjukkan pelaku atau subjek yang melakukan pekerjaan.",
+                    "Isim yang menunjukkan jumlah atau bilangan berurutan."
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "Manakah wazan/pola standar Ism Tafdhil untuk bentuk Mudzakkar (maskulin)?",
+                arabicText: "الْمُذَكَّر",
+                options: [
+                    "مَفْعَلُ",
+                    "فَاعِلُ",
+                    "أَفْعَلُ",
+                    "مَفْعُولٌ"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "Manakah wazan/pola standar Ism Tafdhil untuk bentuk Muannats (feminin)?",
+                arabicText: "الْمُؤَنَّث",
+                options: [
+                    "فُعْلَى",
+                    "مَفْعُولَة",
+                    "فَعِيْلَة",
+                    "فَاعِلَة"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "Identifikasi kata yang merupakan Ism Tafdhil dalam kalimat Al-Qur'an berikut: أَنَا أَكْثَرُ مِنْكَ مَالًا وَأَعَزُّ نَفَرًا",
+                arabicText: "أَنَا أَكْثَرُ مِنْكَ مَالًا",
+                options: [
+                    "أَنَا",
+                    "مِنْكَ",
+                    "مَالًا",
+                    "أَكْثَرُ dan أَعَزُّ"
+                ],
+                correctIndex: 3
+            },
+            {
+                question: "Berikut ini yang BUKAN merupakan salah satu dari 7 syarat mutlak pembentukan Ism Tafdhil secara langsung (Mubasyar) adalah...",
+                arabicText: "الشُّرُوطُ السَّبْعَة",
+                options: [
+                    "Fi'il harus Tsulatsi (terdiri dari 3 huruf asli).",
+                    "Fi'il harus dapat ditashrif (Mutasharrif).",
+                    "Fi'il harus menunjukkan warna dasar, seperti merah atau hitam.",
+                    "Fi'il harus berbentuk aktif (Mabni lil-Ma'lum)."
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "Mengapa kata kerja 'مَاتَ' (mati) tidak dapat dibentuk menjadi Ism Tafdhil secara langsung?",
+                arabicText: "مَاتَ - يَجُوزُ أَمْ لَا؟",
+                options: [
+                    "Karena termasuk fi'il jamid (beku).",
+                    "Karena tidak dapat diperbandingkan tingkatannya (Ghairu qabil lit-tafadhul).",
+                    "Karena terdiri dari lebih dari 3 huruf.",
+                    "Karena termasuk fi'il mabni majhul."
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "Bagaimanakah Ism Tafdhil yang tepat dibentuk dari kata 'كَبِيْرٌ' (Besar) untuk menyifati subjek mudzakkar?",
+                arabicText: "كَبِيْرٌ",
+                options: [
+                    "مَكْبُورُ",
+                    "كَبِيْرَةٌ",
+                    "أَكْبَرُ",
+                    "تَكْبِيرُ"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "Bagaimanakah bentuk Ism Tafdhil (Muannats) dari wazan 'أَعْظَمُ' (Maha Agung / Paling Agung)?",
+                arabicText: "أَعْظَمُ",
+                options: [
+                    "عُظْمَى",
+                    "عَظِيْمَة",
+                    "مُعْظَم",
+                    "أَعْظَمُ"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "Jika kata kerja 'اِجْتَهَدَ' (bersungguh-sungguh) ingin diubah menjadi Ism Tafdhil, rumus apa yang harus kita pakai?",
+                arabicText: "اِجْتَهَدَ",
+                options: [
+                    "Langsung dirubah ke wazan أَفْعَلُ menjadi أَجْتَهَدُ.",
+                    "Menggunakan kata bantu (seperti أَكْثَرُ) diikuti oleh Masdar Mansub (اِجْتِهَادًا).",
+                    "Menggunakan wazan mafa'il.",
+                    "Tidak dapat diubah ke dalam bentuk kata pembanding sama sekali."
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "Apa fungsi kedudukan tata bahasa kata 'تَنْظِيمًا' dalam kalimat: هَذَا الْفَصْلُ أَكْثَرُ تَنْظِيمًا (Kelas ini lebih teratur)?",
+                arabicText: "أَكْثَرُ تَنْظِيمًا",
+                options: [
+                    "Sebagai Na'at (Sifat)",
+                    "Sebagai Maf'ul Bih (Objek)",
+                    "Sebagai Tamyiz (Penjelas) yang berharkat Mansub",
+                    "Sebagai Mudhaf Ilaih"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "Kata 'خَيْرٌ' dan 'شَرٌّ' beralih fungsi menjadi Ism Tafdhil dengan pembuangan huruf hamzah di depannya. Bentuk asal semula kata 'خَيْرٌ' sebelum hamzahnya dibuang adalah...",
+                arabicText: "خَيْرٌ",
+                options: [
+                    "أَخْيَرُ",
+                    "خَيْرَانِ",
+                    "مَخْيُور",
+                    "خِيَار"
+                ],
+                correctIndex: 0
+            },
+            {
+                question: "Terjemahkan kalimat berikut ke dalam bahasa Arab yang baik menggunakan Ism Tafdhil: 'Siswa itu lebih pintar daripada temannya.'",
+                arabicText: "أَكْثَرُ ذَكَاءً / أَذْكَى",
+                options: [
+                    "الطَّالِبُ ذَكِيٌّ صَدِيقَهُ",
+                    "الطَّالِبُ أَذْكَى مِنْ صَدِيقِهِ",
+                    "الطَّالِبُ ذَكِيٌّ كَصَدِيقِهِ",
+                    "الطَّالِبُ يَذْكِي مَعَ صَدِيقِهِ"
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "Dalam kutipan QS. Al-Bayyinah: أُولَٰئِكَ هُمْ شَرُّ الْبَرِيَّةِ. Mana kata yang menempati kedudukan Ism Tafdhil secara pengecualian?",
+                arabicText: "شَرُّ الْبَرِيَّةِ",
+                options: [
+                    "أُولَٰئِكَ",
+                    "هُمْ",
+                    "شَرُّ",
+                    "الْبَرِيَّةِ"
+                ],
+                correctIndex: 2
+            },
+            {
+                question: "Bagaimana cara membuat perbandingan warna merah (lebih merah) dari kata 'حَمِرَ' dalam bahasa Arab?",
+                arabicText: "حَمِرَ - أَشَدُّ حُمْرَةً",
+                options: [
+                    "أَحْمَرُ مِثْلَ",
+                    "أَشَدُّ حُمْرَةً",
+                    "أَحْمَرُ مِنْ",
+                    "حَمْرَاءُ جِدًّا"
+                ],
+                correctIndex: 1
+            },
+            {
+                question: "Di bawah ini, manakah kalimat yang bermakna 'Kutai Barat adalah kota terindah' menggunakan struktur Ism Tafdhil yang benar?",
+                arabicText: "كُوتَاي الْغَرْبِيَّة",
+                options: [
+                    "كُوتَاي الْغَرْبِيَّة مَدِينَة جَمِيلَة",
+                    "كُوتَاي الْغَرْبِيَّة أَجْمَلُ المَدَائِنِ",
+                    "كُوتَاي الْغَرْبِيَّة جَمِيلَة جِدًّا",
+                    "كُوتَاي الْغَرْبِيَّة مَدِينَة كَبِيرَة"
+                ],
+                correctIndex: 1
+            }
+        ];
+
+        
+        let currentQuestionIndex = 0;
+        let userAnswers = []; // Records user's selected option indices
+
+        // Initialize/Reset Quiz state
+        function initQuiz() {
+            currentQuestionIndex = 0;
+            userAnswers = [];
+            
+            // Show Active Quiz Container, Hide Result Container
+            document.getElementById('quiz-active-container').classList.remove('hidden');
+            document.getElementById('quiz-result-container').classList.add('hidden');
+
+            renderQuestion();
+        }
+
+        // Render current question inside DOM
+        function renderQuestion() {
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            
+            // Update counter and progress bar
+            document.getElementById('quiz-question-counter').innerText = `Soal ${currentQuestionIndex + 1} dari ${quizQuestions.length}`;
+            const progressPct = ((currentQuestionIndex + 1) / quizQuestions.length) * 100;
+            document.getElementById('quiz-progress-bar').style.width = progressPct + '%';
+
+            // Set text content
+            document.getElementById('quiz-question-text').innerText = currentQuestion.question;
+            
+            // Set Arabic graphic if available
+            const arabicBox = document.getElementById('quiz-arabic-text');
+            if (currentQuestion.arabicText) {
+                arabicBox.innerText = currentQuestion.arabicText;
+                arabicBox.classList.remove('hidden');
+            } else {
+                arabicBox.classList.add('hidden');
+            }
+
+            // Render option buttons
+            const optionsContainer = document.getElementById('quiz-options-container');
+            optionsContainer.innerHTML = ''; // clear out
+
+            currentQuestion.options.forEach((option, idx) => {
+                const optButton = document.createElement('button');
+                optButton.className = "w-full text-left p-4 rounded-xl border border-gray-200 bg-white hover:bg-emerald-50/50 hover:border-emerald-300 transition-all flex items-center justify-between group";
+                optButton.onclick = () => selectOption(idx);
+                
+                optButton.innerHTML = `
+                    <div class="flex items-center space-x-3 pr-2">
+                        <span class="w-7 h-7 rounded-full bg-slate-100 group-hover:bg-amber-100 group-hover:text-amber-800 text-gray-500 font-bold text-xs flex items-center justify-center shrink-0">
+                            ${String.fromCharCode(65 + idx)}
+                        </span>
+                        <span class="text-sm font-medium text-gray-700">${option}</span>
+                    </div>
+                    <div class="w-5 h-5 rounded-full border border-gray-300 flex items-center justify-center shrink-0" id="opt-radio-${idx}">
+                    </div>
+                `;
+                optionsContainer.appendChild(optButton);
+            });
+
+            // Disable Next Button initially
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = true;
+            nextBtn.className = "bg-gray-300 cursor-not-allowed text-gray-600 font-bold py-3 px-6 rounded-xl transition-all flex items-center space-x-2";
+        }
+
+        // Handle option selection
+        function selectOption(selectedIndex) {
+            // Store answer
+            userAnswers[currentQuestionIndex] = selectedIndex;
+
+            // Visual Updates to option list items
+            const currentQuestion = quizQuestions[currentQuestionIndex];
+            currentQuestion.options.forEach((_, idx) => {
+                const radioElem = document.getElementById(`opt-radio-${idx}`);
+                if (idx === selectedIndex) {
+                    radioElem.innerHTML = `<div class="w-3 h-3 rounded-full bg-emerald-600"></div>`;
+                    radioElem.classList.add('border-emerald-600');
+                    radioElem.closest('button').classList.add('border-emerald-500', 'bg-emerald-50/20');
+                } else {
+                    radioElem.innerHTML = '';
+                    radioElem.classList.remove('border-emerald-600');
+                    radioElem.closest('button').classList.remove('border-emerald-500', 'bg-emerald-50/20');
+                }
+            });
+
+            // Enable Next Button
+            const nextBtn = document.getElementById('quiz-next-btn');
+            nextBtn.disabled = false;
+            nextBtn.className = "bg-emerald-800 hover:bg-emerald-900 text-white font-bold py-3 px-6 rounded-xl shadow-md transition-all flex items-center space-x-2";
+        }
+
+        // Navigate to the next question or submit results
+        function nextQuestion() {
+            if (currentQuestionIndex < quizQuestions.length - 1) {
+                currentQuestionIndex++;
+                renderQuestion();
+            } else {
+                calculateAndShowResult();
+            }
+        }
+
+        // Calculate score and show report
+        function calculateAndShowResult() {
+            let correctCount = 0;
+            let wrongCount = 0;
+
+            quizQuestions.forEach((q, idx) => {
+                if (userAnswers[idx] === q.correctIndex) {
+                    correctCount++;
+                } else {
+                    wrongCount++;
+                }
+            });
+
+            // Scale score (0 - 100)
+            const finalScore = Math.round((correctCount / quizQuestions.length) * 100);
+
+            // Hide Active Quiz, show result screen
+            document.getElementById('quiz-active-container').classList.add('hidden');
+            const resultContainer = document.getElementById('quiz-result-container');
+            resultContainer.classList.remove('hidden');
+
+            // Populate Student profile info in scorecard
+            document.getElementById('result-student-name').innerText = currentUser.name;
+            document.getElementById('result-student-class').innerText = currentUser.class;
+            document.getElementById('result-visual-score').innerText = finalScore;
+            document.getElementById('result-correct-count').innerText = correctCount;
+            document.getElementById('result-wrong-count').innerText = wrongCount;
+
+            // Formulate custom motivational response
+            let motivationMsg = '';
+            if (finalScore >= 90) {
+                motivationMsg = `Mumtaz! Luar biasa sekali pencapaian Anda, <strong>${currentUser.name}</strong>! Anda telah menguasai materi Ism Tafdhil dengan sempurna. Pertahankan terus semangat belajarnya demi mengharumkan nama MAN Kutai Barat!`;
+            } else if (finalScore >= 75) {
+                motivationMsg = `Jayyid Jiddan! Hasil yang sangat bagus, <strong>${currentUser.name}</strong>. Anda sudah memahami sebagian besar kaidah Ism Tafdhil dengan baik. Sedikit latihan lagi untuk meraih nilai sempurna!`;
+            } else if (finalScore >= 60) {
+                motivationMsg = `Maqbul! Hasil cukup memuaskan, <strong>${currentUser.name}</strong>. Silakan tinjau kembali bab wazan Mudzakkar/Muannats dan pembentukan tidak langsung (Ghairu Mubasyar) lalu ujilah kemampuan Anda kembali.`;
+            } else {
+                motivationMsg = `Jangan berkecil hati, <strong>${currentUser.name}</strong>! Perjalanan belajar di MAN Kutai Barat masih panjang. Silakan baca berulang-ulang modul materi di tab pertama, lalu coba kuis ini lagi. Anda pasti bisa lebih baik!`;
+            }
+            document.getElementById('result-motivation-msg').innerHTML = motivationMsg;
+            
+            // Auto scroll to results
+            resultContainer.scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Restart Quiz
+        function restartQuiz() {
+            initQuiz();
+        }
+    </script>
+</body>
+</html>
